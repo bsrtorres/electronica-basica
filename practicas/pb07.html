@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PB7 · Relé con autoenclavamiento (marcha y paro) · Electrónica básica</title>
+<style>
+  :root { --bg: #f6f4ef; --panel: #fff; --ink: #1d1d1f; --muted: #5d5d63; --accent: #b4471a; --line: #e6e2da; --head: #f1ece3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 19px; line-height: 1.5; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 32px; margin: 0 0 4px; line-height: 1.2; }
+  h2 { font-size: 24px; margin: 0 0 12px; }
+  h3 { font-size: 20px; margin: 18px 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 24px; }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border-radius: 12px; padding: 20px; margin-bottom: 20px;
+          box-shadow: 0 1px 4px rgba(0,0,0,.08); overflow-x: auto; }
+  .card > :last-child { margin-bottom: 0; }
+  section[id] { scroll-margin-top: 70px; }
+  .big { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--ink);
+         color: #fff; text-decoration: none; font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 16px; color: var(--muted); font-weight: normal; }
+  td.k { width: 190px; font-weight: bold; }
+  ol, ul { margin: 0; padding-left: 26px; }
+  li { margin-bottom: 4px; }
+  .crumb { font-size: 16px; margin: 0 0 8px; color: var(--muted); }
+  .bloque { display: inline-block; font-size: 15px; font-weight: bold; color: var(--accent);
+            text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .esq { text-align: center; }
+  .esq img { max-width: 100%; height: auto; }
+  .hueco { display: inline-block; min-width: 70px; border-bottom: 1.5px solid #8a8a90; margin: 0 3px; transform: translateY(-4px); }
+  .calc p { margin: 0 0 8px; white-space: pre-wrap; }
+  .hoja table { border: 1px solid var(--line); margin-bottom: 18px; }
+  .hoja th { background: var(--head); color: var(--ink); font-weight: bold; font-size: 16px; border: 1px solid var(--line); }
+  .hoja td { border: 1px solid var(--line); height: 38px; min-width: 70px; font-size: 17px; }
+  pre { background: #f4f4f4; border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 15px; line-height: 1.4; margin: 0; }
+  .osc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 18px; text-align: center; }
+  .osc img { max-width: 100%; height: auto; }
+  .nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .nav a { text-decoration: none; font-weight: bold; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .grid .card { margin-bottom: 0; }
+  .grid p { margin: 0 0 10px; }
+  .grid ul { list-style: none; padding: 0; }
+  .grid li { margin-bottom: 6px; }
+  .grid li b { display: inline-block; min-width: 54px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -8px 0 20px; font-size: 17px; }
+  @media print { .nav, .crumb, .noprint { display: none; } body { background: #fff; font-size: 12pt; }
+                 .card { box-shadow: none; padding: 0; } }
+</style>
+<script src="../menu.js?v=5" defer></script>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Electrónica básica</a> › PB7</p>
+<span class="bloque">Bloque 3 · El relé</span>
+<h1>PB7 · Relé con autoenclavamiento (marcha y paro)</h1>
+<p class="lead">Conseguir que el relé siga activado al soltar el pulsador de marcha usando uno de sus propios contactos, y desactivarlo con un pulsador de paro.</p>
+<section class="card"><h2>Material</h2><p>Fuente de +12 V, BC547, relé de 12 V, 1N4007, 2 pulsadores, resistencias de 4,7 kΩ, 100 kΩ y 680 Ω (2), LED rojo y LED verde, polímetro.</p></section>
+<section class="card esq"><h2>Esquema</h2><img src="../esquemas/s23.png" width="817" height="556" alt="Esquema de PB7: Relé con autoenclavamiento (marcha y paro)"></section>
+<section class="card"><h2>Montaje</h2><ol><li>Etapa del relé como en PB6 (bobina con 1N4007 en el colector, LED rojo en NC y LED verde en NA), pero todo a +12 V.</li><li>S1 MARCHA: de +12 V al extremo izquierdo de RB (4,7 kΩ). El otro extremo de RB va a la base, con 100 kΩ a masa.</li><li>Cable de retención: del contacto NA del relé al mismo punto que S1 (extremo izquierdo de RB). S1 y el contacto NA quedan en paralelo.</li><li>S2 PARO: entre la base y masa. Al pulsarlo, la base se queda sin tensión.</li></ol></section>
+<section class="card calc"><h2>Cálculos previos</h2><p>IB con S1 pulsado = (12 − 0,7) / 4,7 kΩ = <span class="hueco"></span> mA</p><p>IC = corriente de la bobina ≈ 12 / 400 = <span class="hueco"></span> mA        β mínima necesaria = IC / IB = <span class="hueco"></span></p><p>Corriente por S2 al pulsar PARO = 12 / 4,7 kΩ = <span class="hueco"></span> mA</p></section>
+<section class="card hoja"><h2>Hoja de resultados</h2>
+<h3>Hoja de medidas</h3><table><thead><tr><th>Situación</th><th>VBE</th><th>VCE</th><th>Tensión en NA</th><th>LED rojo</th><th>LED verde</th></tr></thead><tbody><tr><td>Reposo (al conectar la fuente)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Pulsando S1 (marcha)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Después de soltar S1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Pulsando S2 (paro)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Después de soltar S2</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<h3>Comprobaciones</h3><table><thead><tr><th>Prueba</th><th>Qué ocurre</th></tr></thead><tbody><tr><td>Quitar el cable de retención y pulsar S1</td><td></td></tr><tr><td>Pulsar S1 y S2 a la vez</td><td></td></tr><tr><td>Desconectar la fuente con el relé activado y volver a conectarla</td><td></td></tr></tbody></table>
+</section>
+<section class="card"><h2>Preguntas</h2><ol><li>¿Por qué el relé sigue activado al soltar S1? Explica el camino de la corriente hasta la base.</li><li>¿Qué pulsador «gana» si se pulsan los dos a la vez? ¿Es una buena opción de seguridad?</li><li>¿Ha funcionado a la primera? Si no, ¿qué fallaba?</li></ol></section>
+<nav class="nav" aria-label="Prácticas"><a href="pb06.html">← PB6 · Relé gobernado por un transistor</a><a href="pb08.html">PB8 · El optoacoplador PC817 →</a></nav>
+</div>
+</body>
+</html>
