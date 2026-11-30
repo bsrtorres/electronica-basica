@@ -42,6 +42,20 @@
       {t: "PB19 · Telerruptor con pulsador", href: "practicas/pb19.html"},
       {t: "PB20 · Relé controlado desde el móvil por WiFi", href: "practicas/pb20.html"},
     ]},
+    {t: "Polarización", items: [
+      {t: "Introducción y método", href: "polarizacion/index.html"},
+      {h: "Polarización fija"},
+      {t: "POL1 · Polarización fija (12 V)", href: "polarizacion/pol01.html"},
+      {t: "POL2 · Polarización fija (9 V)", href: "polarizacion/pol02.html"},
+      {h: "Fuente de base VBB + RB"},
+      {t: "POL3 · VBB = 5 V + RB", href: "polarizacion/pol03.html"},
+      {t: "POL4 · VBB = 3 V + RB", href: "polarizacion/pol04.html"},
+      {h: "Divisor de tensión"},
+      {t: "POL5 · Divisor sin RE (12 V)", href: "polarizacion/pol05.html"},
+      {t: "POL6 · Divisor con RE (12 V, 1 mA)", href: "polarizacion/pol06.html"},
+      {t: "POL7 · Divisor con RE (9 V, 2 mA)", href: "polarizacion/pol07.html"},
+      {t: "POL8 · Divisor con RE (12 V, 5 mA)", href: "polarizacion/pol08.html"},
+    ]},
     {t: "Cuaderno PDF", href: "Practicas_Protoboard_Basicas.pdf"},
   ];
 

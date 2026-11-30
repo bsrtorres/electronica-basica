@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POL5 · Divisor de tensión sin RE (12 V) · Electrónica básica</title>
+<style>
+  :root { --bg: #f6f4ef; --panel: #fff; --ink: #1d1d1f; --muted: #5d5d63; --accent: #b4471a; --line: #e6e2da; --head: #f1ece3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 19px; line-height: 1.5; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 32px; margin: 0 0 4px; line-height: 1.2; }
+  h2 { font-size: 24px; margin: 0 0 12px; }
+  h3 { font-size: 20px; margin: 18px 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 24px; }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border-radius: 12px; padding: 20px; margin-bottom: 20px;
+          box-shadow: 0 1px 4px rgba(0,0,0,.08); overflow-x: auto; }
+  .card > :last-child { margin-bottom: 0; }
+  section[id] { scroll-margin-top: 70px; }
+  .big { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--ink);
+         color: #fff; text-decoration: none; font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 16px; color: var(--muted); font-weight: normal; }
+  td.k { width: 190px; font-weight: bold; }
+  ol, ul { margin: 0; padding-left: 26px; }
+  li { margin-bottom: 4px; }
+  .crumb { font-size: 16px; margin: 0 0 8px; color: var(--muted); }
+  .bloque { display: inline-block; font-size: 15px; font-weight: bold; color: var(--accent);
+            text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .esq { text-align: center; }
+  .esq img { max-width: 100%; height: auto; }
+  .hueco { display: inline-block; min-width: 70px; border-bottom: 1.5px solid #8a8a90; margin: 0 3px; transform: translateY(-4px); }
+  .calc p { margin: 0 0 8px; white-space: pre-wrap; }
+  .hoja table { border: 1px solid var(--line); margin-bottom: 18px; }
+  .hoja th { background: var(--head); color: var(--ink); font-weight: bold; font-size: 16px; border: 1px solid var(--line); }
+  .hoja td { border: 1px solid var(--line); height: 38px; min-width: 70px; font-size: 17px; }
+  pre { background: #f4f4f4; border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 15px; line-height: 1.4; margin: 0; }
+  .osc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 18px; text-align: center; }
+  .osc img { max-width: 100%; height: auto; }
+  .nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .nav a { text-decoration: none; font-weight: bold; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .grid .card { margin-bottom: 0; }
+  .grid p { margin: 0 0 10px; }
+  .grid ul { list-style: none; padding: 0; }
+  .grid li { margin-bottom: 6px; }
+  .grid li b { display: inline-block; min-width: 54px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -8px 0 20px; font-size: 17px; }
+  @media print { .nav, .crumb, .noprint { display: none; } body { background: #fff; font-size: 12pt; }
+                 .card { box-shadow: none; padding: 0; } }
+  details.sol { margin-top: 4px; }
+  details.sol summary { cursor: pointer; font-weight: bold; color: var(--accent); }
+  details.sol ol { margin-top: 10px; }
+  .res { margin: 14px 0 0; padding: 12px 14px; background: var(--head); border-radius: 8px; font-weight: bold; }
+  @media print { details.sol { display: block; } details.sol > summary { display: none; } }
+</style>
+<script src="../menu.js?v=6" defer></script>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Electrónica básica</a> › <a href="index.html">Polarización</a> › POL5</p>
+<span class="bloque">Polarización · Circuito C</span>
+<h1>POL5 · Divisor de tensión sin RE</h1>
+<p class="lead">Calcular RC, R1 y R2 para que el BC547 trabaje en IC = 4 mA y VCE = 6 V.</p>
+<section class="card esq"><h2>Esquema</h2><img src="../esquemas/pol05.svg" alt="Esquema de POL5: Divisor de tensión sin RE"></section>
+<section class="card"><h2>Planteamiento</h2><p><b>Datos:</b> Vcc = 12 V, β = 250, VBE = 0,7 V.</p><p><b>Punto Q pedido:</b> IC = 4 mA y VCE = 6 V.</p><p><b>Se pide:</b> calcular RC, R1 y R2 y elegir el valor comercial E12 más cercano.</p><p><b>Regla:</b> Por R2 pasa I2 = 10 · IB y por R1 pasa I2 + IB.</p></section>
+<section class="card calc"><h2>Cálculos previos</h2><p>RC = (Vcc − VCE) / IC = <span class="hueco"></span></p><p>IB = IC / β = <span class="hueco"></span></p><p>I2 = 10 · IB = <span class="hueco"></span></p><p>R2 = 0,7 / I2 = <span class="hueco"></span></p><p>R1 = (Vcc − 0,7) / (I2 + IB) = <span class="hueco"></span></p><p>Valores E12 elegidos: <span class="hueco" style="min-width:300px"></span></p></section>
+<section class="card"><h2>Resolución</h2><details class="sol"><summary>Ver la resolución</summary><ol><li><b>RC.</b> En RC cae 12 − 6 = 6 V → RC = 6 V / 4 mA = 1,5 kΩ.</li><li><b>IB.</b> IB = 4 mA / 250 = 16 µA.</li><li><b>I2.</b> I2 = 10 × 16 µA = 160 µA. Por R1 pasan 160 + 16 = 176 µA.</li><li><b>R2.</b> En R2 cae VB = 0,7 V → R2 = 0,7 V / 160 µA = 4,4 kΩ.</li><li><b>R1.</b> En R1 cae 12 − 0,7 = 11,3 V → R1 = 11,3 V / 176 µA = 64 kΩ.</li><li><b>Valores E12.</b> RC = 1,5 kΩ, R2 = 4,7 kΩ, R1 = 68 kΩ.</li><li><b>Comprobación (Thévenin).</b> VTH = 12 × 4,7 / 72,7 = 0,776 V, RTH = 68 ∥ 4,7 = 4,4 kΩ → IB = (0,776 − 0,7) / 4,4 kΩ = 17,2 µA → IC = 4,31 mA → VCE = 12 − 4,31 × 1,5 = 5,53 V.</li></ol><p class="res">Resultado: RC = 1,5 kΩ, R1 = 68 kΩ, R2 = 4,7 kΩ → VCE = 5,53 V, IC = 4,31 mA</p><p style="margin-top:12px">Sin RE el punto Q depende mucho de VBE. Si en la protoboard VCE sale lejos de 6 V, monta R1 como 47 kΩ + potenciómetro de 47 kΩ en serie y ajústalo.</p></details></section>
+<section class="card hoja"><h2>Hoja de resultados</h2><table><thead><tr><th>Medida</th><th>Calculado</th><th>Proteus</th><th>Protoboard</th></tr></thead><tbody><tr><td>VB</td><td></td><td></td><td></td></tr><tr><td>VE</td><td></td><td></td><td></td></tr><tr><td>VCE</td><td></td><td></td><td></td></tr><tr><td>IC</td><td></td><td></td><td></td></tr></tbody></table></section>
+<nav class="nav" aria-label="Ejercicios"><a href="pol04.html">← POL4 · Fuente de base VBB + RB (12 V)</a><a href="pol06.html">POL6 · Divisor de tensión con RE (12 V) →</a></nav>
+</div>
+</body>
+</html>
