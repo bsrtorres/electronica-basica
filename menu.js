@@ -66,6 +66,10 @@
   .mnu * { box-sizing: border-box; }
   .mnu-in { max-width: 1400px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 4px; min-height: 52px; flex-wrap: wrap; }
   .mnu-brand { color: #fff; font-weight: bold; text-decoration: none; margin-right: 12px; padding: 8px 0; white-space: nowrap; }
+  .mnu-home { color: #0e1f3a; background: #ffc83d; font-weight: bold; text-decoration: none; padding: 4px 12px;
+              border-radius: 8px; white-space: nowrap; }
+  .mnu-home:hover, .mnu-home:focus-visible { background: #ffd666; outline: 2px solid #fff; outline-offset: 1px; }
+  .mnu-sep { color: #9a9aa0; margin: 0 6px; }
   .mnu-toggle { display: none; margin-left: auto; font: inherit; color: #fff; background: transparent;
                 border: 2px solid #fff; border-radius: 8px; padding: 4px 12px; cursor: pointer; }
   .mnu-list { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
@@ -98,7 +102,10 @@
   const isCur = h => !h.includes("#") && (abs(h) === here || (h === "index.html" && here === BASE.href));
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-  let html = `<div class="mnu-in"><a class="mnu-brand" href="${abs("index.html")}">Electrónica básica</a>`
+  // Botón para volver a la web principal (Taller de Electricidad y Electrónica)
+  const TALLER = "https://bsrtorres.github.io/esquemas-electricidad/";
+  let html = `<div class="mnu-in"><a class="mnu-home" href="${TALLER}" title="Volver al Taller de Electricidad y Electrónica">⚡ Taller</a>`
+    + `<span class="mnu-sep" aria-hidden="true">›</span><a class="mnu-brand" href="${abs("index.html")}">Electrónica básica</a>`
     + `<button class="mnu-toggle" aria-expanded="false" aria-controls="mnu-list">Menú</button><ul class="mnu-list" id="mnu-list">`;
   MENU.forEach((g, i) => {
     if (g.href) {
